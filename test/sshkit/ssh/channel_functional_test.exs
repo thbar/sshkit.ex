@@ -9,6 +9,7 @@ defmodule SSHKit.SSH.ChannelFunctionalTest do
 
   describe "Channel.subsystem/3" do
     @tag boot: [@bootconf]
+    @tag :focus
     test "with user", %{hosts: [host]} do
       {:ok, conn} = SSHKit.SSH.connect(host.name, host.options)
       {:ok, channel} = Channel.open(conn)

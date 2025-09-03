@@ -5,6 +5,18 @@ defmodule SSHKitFunctionalTest do
 
   @bootconf [user: "me", password: "pass"]
 
+  @tag :focus
+  @tag boot: [@bootconf]
+  test "experiment", %{hosts: [host]} do
+    {:ok, conn} = SSHKit.SSH.connect(host.name, host.options)
+    {:ok, chan} = SSHKit.SSH.Channel.open(conn)
+    :success = SSHKit.SSH.Channel.ptty(chan)
+    :success = SSHKit.SSH.Channel.exec(chan, "sudo whoami")
+    :ok = SSHKit.SSH.Channel.send(chan, Keyword.fetch!(host.options, :password) <> "\n")
+    SSHKit.SSH.Channel.loop(chan, {:cont, {[], nil}}, &SSHKit.SSH.capture/2)
+    |> IO.inspect(IEx.inspect_opts)
+  end
+
   describe "run/2" do
     @tag boot: [@bootconf]
     test "connects as the login user and runs commands", %{hosts: [host]} do
