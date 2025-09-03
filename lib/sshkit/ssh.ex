@@ -146,7 +146,7 @@ defmodule SSHKit.SSH do
     end
   end
 
-  defp capture(message, acc = {buffer, status}) do
+  def capture(message, acc = {buffer, status}) do
     next =
       case message do
         {:data, _, 0, data} ->
